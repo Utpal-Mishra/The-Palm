@@ -928,3 +928,10 @@ img {
 
 /* Keep fixed decorative glows within tablet/mobile viewport. */
 @media(max-width:1050px){.ambient-one{right:0;width:min(35rem,75vw)}.ambient-two{left:0;width:min(30rem,75vw)}}
+/* Clip the illustrative flow's decorative pseudo-elements at responsive widths. */
+@media(max-width:1050px){
+  .decision-flow{contain:paint;transform-style:flat}
+  .decision-flow:after{right:0}
+  .hero:before{right:0}
+  main{overflow-x:clip}
+}
