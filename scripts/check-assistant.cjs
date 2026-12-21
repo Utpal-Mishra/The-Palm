@@ -35,6 +35,8 @@ get('#jd-input').value=jd;get('#jd-analyze').fire('click');
 const flatten=node=>[node.textContent,...node.children.flatMap(flatten)];
 const result=flatten(get('#match-results')).join(' ');
 assert.match(result,/Strong evidence/);assert.match(result,/Not evidenced publicly/);
+assert.match(result,/Infrastructure as code/);
+assert.match(result,/Container orchestration/);
 assert(!JSON.stringify(events).includes(jd));
 assert(!JSON.stringify(events).includes('confidential'));
 get('#jd-clear').fire('click');assert.equal(get('#jd-input').value,'');
