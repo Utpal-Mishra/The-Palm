@@ -16,3 +16,5 @@
 .assistant-disclaimer{padding:.7rem 1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.65rem;line-height:1.45;background:rgba(0,0,0,.14)}
 @media(max-width:760px){.profile-assistant-launcher{right:1rem;bottom:calc(5.6rem + env(safe-area-inset-bottom));padding:.7rem}.profile-assistant-launcher .launcher-label{display:none}.profile-assistant{place-items:end center}.assistant-panel{height:calc(100svh - 1rem);margin:.5rem;width:calc(100% - 1rem)}}
 @media(prefers-reduced-motion:reduce){.profile-assistant-launcher,.assistant-panel{transition:none}}
+
+.assistant-source{display:block;color:var(--green);font-size:.74rem;margin-top:.5rem;text-decoration:underline}.profile-assistant-launcher[hidden]{display:none!important}

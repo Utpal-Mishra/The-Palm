@@ -72,6 +72,8 @@ const gaMeasurementId=document.querySelector('meta[name="ga-measurement-id"]')?.
 const consentBanner=document.getElementById("analytics-consent");
 const consentAccept=document.getElementById("analytics-accept");
 const consentReject=document.getElementById("analytics-reject");
+const privacySettings=document.getElementById("privacy-settings");
+privacySettings?.addEventListener("click",()=>{consentBanner.hidden=false;consentAccept?.focus()});
 window.dataLayer=window.dataLayer||[];
 function gtag(){window.dataLayer.push(arguments)}
 function trackEvent(name,parameters={}){
@@ -80,7 +82,9 @@ function trackEvent(name,parameters={}){
  }
 }
 function loadAnalytics(){
- if(!gaMeasurementId||document.querySelector('script[data-ga4]')) return;
+ if(!gaMeasurementId) return;
+ window["ga-disable-"+gaMeasurementId]=false;
+ if(document.querySelector('script[data-ga4]')) return;
  const script=document.createElement("script");
  script.async=true;script.dataset.ga4="true";
  script.src=`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaMeasurementId)}`;
@@ -97,7 +101,9 @@ consentAccept?.addEventListener("click",()=>{
  localStorage.setItem("the-palm-analytics","granted");consentBanner.hidden=true;loadAnalytics();trackEvent("analytics_consent",{choice:"accepted"});
 });
 consentReject?.addEventListener("click",()=>{
- localStorage.setItem("the-palm-analytics","denied");consentBanner.hidden=true;
+ localStorage.setItem("the-palm-analytics","denied");
+ if(gaMeasurementId) window["ga-disable-"+gaMeasurementId]=true;
+ consentBanner.hidden=true;
 });
 document.addEventListener("click",event=>{
  const link=event.target.closest("a,button");
@@ -127,10 +133,10 @@ if(decisionFlow){
  const flowStatus=document.getElementById("flow-status");
  const flowReadout=document.getElementById("flow-readout");
  const flowStates=[
-  ["Connecting trusted sources","Source connections verified"],
-  ["Standardising the workflow","Transformations and controls active"],
-  ["Generating decision evidence","Forecasts and signals evaluated"],
-  ["Delivering an actionable output","Decision-ready insight published"]
+  ["Connecting trusted sources","Example source connections"],
+  ["Standardising the workflow","Example transformations and controls"],
+  ["Generating decision evidence","Example forecasts and evaluation"],
+  ["Delivering an actionable output","Example decision-ready output"]
  ];
  let flowIndex=0;
  let flowTimer;
@@ -169,3 +175,13 @@ if(decisionFlow){
  setFlowStep(0);
  startFlow();
 }
+
+// The public design is available even when project source is not published.
+function revealNexusArchitecture(){
+ if(location.hash!=="#nexus-architecture") return;
+ const detail=document.getElementById("nexus-architecture");
+ if(detail){detail.open=true;detail.querySelector("summary")?.focus({preventScroll:true});}
+}
+window.addEventListener("hashchange",revealNexusArchitecture);
+revealNexusArchitecture();
+document.querySelectorAll('a[href="#nexus-architecture"]').forEach(link=>link.addEventListener("click",()=>{document.getElementById("nexus-architecture").open=true;}));
