@@ -3,7 +3,7 @@ Here’s a structured README for your project **"The Palm"**:
 ---
 
 # The Palm
-Link: https://the-palm-utpal-mishra.koyeb.app/
+Link: https://utpal-mishra.github.io/The-Palm/
 
 **The Palm** is a personal portfolio website showcasing my skills, projects, contributions, and interview assessments. The name "Palm" symbolizes the lines on one's palm, representing my career's unique journey and story.
 
@@ -39,11 +39,12 @@ This website provides a platform to:
 To run the project locally, follow these steps:
 1. Clone the repository:
    ```bash
-   git clone https://github.com/username/The-Palm.git
+   git clone https://github.com/Utpal-Mishra/The-Palm.git
    ```
 2. Navigate to the project directory:
    ```bash
    cd The-Palm
+   git checkout master
    ```
 3. Open the `index.html` file in a web browser to view the portfolio.
 
@@ -70,12 +71,12 @@ This project is not licensed under the MIT License.
 
 ## Contact
 Feel free to reach out to me:
-- **GitHub**: [GitHub Profile](https://github.com/username)
-- **LinkedIn**: [LinkedIn Profile](https://linkedin.com/in/username)
+- **GitHub**: [GitHub Profile](https://github.com/Utpal-Mishra)
+- **LinkedIn**: [LinkedIn Profile](https://www.linkedin.com/in/utpal-mishra/)
 
 ---
 
-You can replace `username` with your actual GitHub and LinkedIn usernames. Let me know if you'd like to modify any section!
+**Current source:** The website lives on the [master application branch](https://github.com/Utpal-Mishra/The-Palm/tree/master). The default `main` branch is a historical README branch. Read the [P0 evidence baseline](https://github.com/Utpal-Mishra/The-Palm/blob/master/docs/EVIDENCE_BASELINE.md) for the current client-side assistant and evidence governance. No generative model or MCP runtime is enabled.
 
 ![ThePalm](https://user-images.githubusercontent.com/76061500/143731845-7eba2fe1-dfb2-44e6-925d-a1db035ad663.png)
 
