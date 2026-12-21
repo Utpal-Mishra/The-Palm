@@ -925,3 +925,6 @@ img {
 }
 
 .impact-source{font-size:.77rem;color:var(--muted);margin:.7rem 0 0}.impact-source a,.privacy-settings{color:var(--green);text-decoration:underline}.privacy-settings{border:0;background:none;font:inherit;cursor:pointer;padding:0}.architecture-card{scroll-margin-top:100px}
+
+/* Keep fixed decorative glows within tablet/mobile viewport. */
+@media(max-width:1050px){.ambient-one{right:0;width:min(35rem,75vw)}.ambient-two{left:0;width:min(30rem,75vw)}}

@@ -13,7 +13,7 @@
   const messages=$("#assistant-messages"),form=$("#assistant-form"),input=$("#assistant-input"),suggestions=$("#assistant-suggestions");
   const jdInput=$("#jd-input"),jdCount=$("#jd-count"),analyze=$("#jd-analyze"),clear=$("#jd-clear"),results=$("#match-results");
   let lastFocus=null;
-  const norm=value=>" "+value.toLowerCase().replace(/[^a-z0-9+#.]+/g," ").trim()+" ";
+  const norm=value=>" "+value.toLowerCase().replace(/[^a-z0-9+#]+/g," ").trim()+" ";
   const contains=(value,term)=>norm(value).includes(norm(term));
   const makeText=(tag,value,className)=>{const node=document.createElement(tag);if(className)node.className=className;node.textContent=value;return node};
   const addMessage=(value,type="bot")=>{const node=makeText("div",value,"assistant-message "+type);node.setAttribute("role","listitem");if(type==="bot"&&!value.startsWith("That information is outside")){const source=makeText("a","Profile context · self-reported","assistant-source");source.href="#journey";source.addEventListener("click",shut);node.appendChild(source);}messages.appendChild(node);messages.scrollTop=messages.scrollHeight};
