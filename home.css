@@ -923,3 +923,5 @@ img {
     transition: none;
   }
 }
+
+.impact-source{font-size:.77rem;color:var(--muted);margin:.7rem 0 0}.impact-source a,.privacy-settings{color:var(--green);text-decoration:underline}.privacy-settings{border:0;background:none;font:inherit;cursor:pointer;padding:0}.architecture-card{scroll-margin-top:100px}
