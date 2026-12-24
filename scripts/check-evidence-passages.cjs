@@ -1,0 +1,16 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {resolve,applyDecisions,retrieve,answer}=require('./evidence-passages.cjs');
+const doc=require('../data/evidence-inventory.json');
+const policy={retrievalEnabled:true,allowedVisibility:'public',requiredApproval:'approved'};
+assert.equal(resolve(doc).length,doc.records.length);
+assert.equal(answer(doc,policy,'Python').status,'insufficient-evidence');
+const r=doc.records[0];
+const d=applyDecisions(doc,[{id:r.id,sourceRevision:r.sourceRevision,locator:r.locator,approval:'approved'}]);
+d.policy={...d.policy,retrievalEnabled:true};
+assert.equal(retrieve(d,policy,'Streamlit')[0].id,r.id);
+assert.equal(answer(d,policy,'Streamlit').passages[0].sourceUri,r.sourceUri);
+assert.equal(answer(d,{...policy,retrievalEnabled:false},'Streamlit').passages.length,0);
+assert.throws(()=>applyDecisions(doc,[{id:r.id,sourceRevision:'wrong',locator:r.locator,approval:'approved'}]));
+assert.equal(retrieve(d,policy,'zzzzzz').length,0);
+console.log('PASS: source resolution, approval and cited passage retrieval');
