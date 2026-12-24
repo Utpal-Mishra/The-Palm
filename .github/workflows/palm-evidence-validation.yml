@@ -1,0 +1,19 @@
+name: Palm evidence validation
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [palm-p1-evidence-engine]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/check-evidence-policy.cjs
+      - run: node scripts/check-evidence-engine.cjs
+      - run: node scripts/check-evidence-passages.cjs
