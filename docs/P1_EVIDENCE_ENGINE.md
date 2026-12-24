@@ -1,0 +1,3 @@
+# P1 evidence engine — development record
+
+2026-12-24: Add offline inventory validation, fail-closed index builder and deterministic label search. No production integration or approval changes. The search returns metadata only, not claim text or generated answers. Source locators are format-validated, not independently resolved. Run `node scripts/check-evidence-engine.cjs` and existing `node scripts/check-evidence-policy.cjs` before merge. Future work: source resolution, approval workflow, UI integration and evaluation. No model, MCP runtime, private records or external credentials. Release gate: tests and review before merge; production smoke test after deployment.
